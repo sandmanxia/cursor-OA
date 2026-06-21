@@ -8,7 +8,11 @@ import { resolve } from 'path'
 export default defineConfig({
   plugins: [
     vue(),
-    AutoImport({ resolvers: [ElementPlusResolver()] }),
+    // AutoImport({ resolvers: [ElementPlusResolver()] }),
+    AutoImport({
+      imports: ['vue', 'vue-router', 'pinia'],  // 指定要自动导入的库
+      resolvers: [ElementPlusResolver()],
+    }),
     Components({ resolvers: [ElementPlusResolver()] }),
   ],
   resolve: {
